@@ -1,0 +1,149 @@
+2026-12-28T13:18:15Z | INFO | evidence.main | Initialized SQLite database and storage directories.
+2026-12-28T13:18:15Z | WARNING | evidence.main | CONTRACT_ADDRESS is not set. Deploy contracts/EvidenceStorage.sol to Ganache and update backend/.env before registering/verifying evidence on-chain.
+2026-12-28T13:18:15Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-28T13:19:37Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-28T14:42:46Z | INFO | evidence.main | Initialized SQLite database and storage directories.
+2026-12-28T14:42:46Z | WARNING | evidence.main | CONTRACT_ADDRESS is not set. Deploy contracts/EvidenceStorage.sol to Ganache and update backend/.env before registering/verifying evidence on-chain.
+2026-12-28T14:42:46Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T12:12:02Z | INFO | evidence.blockchain_simulator | Initialized simulated blockchain genesis block (hash=bc6f93402551053ec81d189753b47ec1313dac5e49000c09256158da4e16af5f).
+2026-12-29T12:12:02Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T12:12:02Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T12:39:34Z | INFO | evidence.auth | Registered user 'sam' with role 'investigator'.
+2026-12-29T12:39:39Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T12:39:39Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T13:11:50Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:12:38Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:12:38Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:13:28Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T13:13:28Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-29T13:14:32Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T13:14:41Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T13:43:03Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:43:16Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:43:16Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:44:01Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:44:09Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:44:09Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:44:47Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:44:52Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:44:52Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:48:46Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T13:48:49Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T13:53:22Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:53:27Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:53:27Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:55:18Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T13:55:35Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T13:55:40Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T13:55:40Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T13:57:36Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T13:57:36Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T14:07:58Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T14:08:04Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T14:08:04Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T14:10:06Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T14:10:32Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T14:10:37Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T14:10:37Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T14:15:15Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T14:15:15Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T14:32:44Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T14:32:51Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T14:32:51Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T14:33:27Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T14:33:37Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T14:33:37Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T14:35:07Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T14:35:13Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T14:35:13Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T14:35:42Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T14:35:45Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T14:40:25Z | INFO | evidence.auth | Registered user 'neha' with role 'investigator'.
+2026-12-29T14:40:29Z | INFO | evidence.auth | User 'neha' logged in successfully.
+2026-12-29T14:40:55Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T14:41:29Z | INFO | evidence.auth | User 'neha' logged in successfully.
+2026-12-29T14:42:32Z | INFO | evidence.blockchain_simulator | Appended simulated blockchain block #1 for EVD-20261229-69B3B7F4 (hash=f7a222641b8b9c5d0e45b500a8db5b3649c2d0fd52b145df493e9eb9432e0d66).
+2026-12-29T15:11:57Z | INFO | evidence.auth | User 'neha' logged in successfully.
+2026-12-29T15:36:56Z | INFO | evidence.auth | Registered user 'john' with role 'investigator'.
+2026-12-29T15:37:42Z | INFO | evidence.auth | Registered user 'adam' with role 'investigator'.
+2026-12-29T15:37:46Z | INFO | evidence.auth | User 'adam' logged in successfully.
+2026-12-29T15:38:08Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T15:39:21Z | INFO | evidence.auth | User 'adam' logged in successfully.
+2026-12-29T15:42:10Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T15:59:12Z | INFO | evidence.blockchain_simulator | Appended simulated blockchain block #2 for EVD-20261229-B8CFF6AF (hash=826c1dc0e4939703234eea5d1b725601e3a85cd6239d63c32e90a2fda032b4c9).
+2026-12-29T16:04:13Z | INFO | evidence.auth | User 'adam' logged in successfully.
+2026-12-29T16:32:31Z | INFO | evidence.auth | User 'john' logged in successfully.
+2026-12-29T16:33:18Z | INFO | evidence.auth | User 'adam' logged in successfully.
+2026-12-29T16:41:52Z | INFO | evidence.auth | User 'john' logged in successfully.
+2026-12-29T16:42:53Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T16:43:35Z | INFO | evidence.auth | User 'john' logged in successfully.
+2026-12-29T16:50:44Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T16:50:53Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T16:50:53Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T16:53:18Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T16:53:22Z | INFO | evidence.auth | User 'john' logged in successfully.
+2026-12-29T16:53:36Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T16:57:39Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T16:57:45Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T16:57:45Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T16:57:45Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T16:58:19Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T17:19:20Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T17:19:28Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T17:19:28Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T17:23:09Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T17:23:19Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T17:27:57Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T17:28:02Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T17:28:02Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T17:29:33Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T17:29:36Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T18:01:58Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T18:02:04Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T18:02:04Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T18:02:46Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T18:02:52Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T18:02:52Z | WARNING | evidence.main | OPENAI_API_KEY is not set. Chatbot will return verified system records and general guidance in fallback mode until configured.
+2026-12-29T18:03:21Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T18:03:24Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T18:10:12Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-29T18:12:17Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-29T18:12:26Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-29T18:12:28Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-29T18:12:43Z | WARNING | evidence.chatbot | OpenAI API request failed: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+2026-12-29T18:14:29Z | WARNING | evidence.chatbot | OpenAI API request failed: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+2026-12-30T10:57:41Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T10:58:08Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T10:58:08Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T10:58:15Z | WARNING | evidence.chatbot | OpenAI API request failed: Error code: 401 - Incorrect API key provided: sk-or-v1*************************************************************ed36. You can find your API key at https://platform.openai.com/account/api-keys.
+2026-12-30T11:01:01Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T11:01:08Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T11:03:02Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T11:03:04Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T11:17:52Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T13:40:08Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T13:41:09Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T15:02:23Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T15:07:35Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:07:45Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:08:11Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:08:16Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:08:51Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T15:09:07Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:09:14Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:10:19Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T15:10:19Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T15:28:51Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:28:56Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:29:09Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:29:15Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:29:22Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:29:27Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:29:51Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T15:30:01Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-30T15:30:07Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-30T15:31:09Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-30T15:31:09Z | INFO | evidence.auth | User 'sam' logged in successfully.
+2026-12-30T15:35:22Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-30T15:35:46Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-30T15:36:02Z | INFO | evidence.auth | User 'admin' logged in successfully.

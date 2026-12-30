@@ -1,0 +1,20 @@
+{
+  "architecture": "Pure-NumPy 4-gate LSTM (BPTT + Adam)",
+  "input_dim": 6,
+  "hidden_size": 32,
+  "param_count": 5025,
+  "block_size": 8,
+  "dataset": "Synthetic multi-texture RGB images (gradients, mixed noise, checkerboards, text strips, waves)",
+  "train_sequences": 800,
+  "val_sequences": 192,
+  "sequence_length": 16,
+  "epochs": 35,
+  "initial_val_mse": 0.075571,
+  "final_train_mse": 0.000192,
+  "final_val_mse": 0.00014,
+  "final_val_mae": 0.008199,
+  "final_val_pearson_r": 0.9991,
+  "trained_at": "2026-12-30T09:37:53.439890+00:00",
+  "training_seconds": 7.17,
+  "disclosure": "Trained on synthetic HVS texture-suitability labels to guide MSB-invariant adaptive LSB embedding; not an end-to-end deep autoencoder (HiDDeN/SteganoGAN)."
+}
