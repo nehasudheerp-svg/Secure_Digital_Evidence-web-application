@@ -83,3 +83,4 @@
 {"timestamp": "2026-12-31T05:22:41.457745+00:00", "action": "EVIDENCE_ACCESSED", "evidence_id": "EVD-20261229-4AA8EED0", "user_id": 2, "transaction_hash": null, "ip_address": "127.0.0.1", "description": "Evidence metadata accessed by 'admin'."}
 {"timestamp": "2026-12-31T05:22:45.449240+00:00", "action": "EVIDENCE_ACCESSED", "evidence_id": "EVD-20261229-69B3B7F4", "user_id": 2, "transaction_hash": null, "ip_address": "127.0.0.1", "description": "Evidence metadata accessed by 'admin'."}
 {"timestamp": "2026-12-31T05:34:56.202673+00:00", "action": "EVIDENCE_ACCESSED", "evidence_id": "EVD-20261229-119DC2A7", "user_id": 2, "transaction_hash": null, "ip_address": "127.0.0.1", "description": "Evidence metadata accessed by 'admin'."}
+{"timestamp": "2026-12-31T06:50:19.836819+00:00", "action": "EVIDENCE_ACCESSED", "evidence_id": "EVD-20261229-119DC2A7", "user_id": 1, "transaction_hash": null, "ip_address": "127.0.0.1", "description": "Evidence metadata accessed by 'sam'."}
