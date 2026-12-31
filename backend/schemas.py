@@ -120,15 +120,16 @@ class EvidenceResponse(BaseModel):
     case_id: str | None = None
     status: str
     is_deleted: bool
+    deleted_at: datetime | None = None
     uploader_id: int
     current_custodian_id: int | None = None
+    uploader_username: str | None = None
+    current_custodian_username: str | None = None
     upload_date: datetime
     updated_at: datetime
 
 
 class EvidenceDetailResponse(EvidenceResponse):
-    uploader_username: str | None = None
-    current_custodian_username: str | None = None
     blockchain_registered: bool = False
     latest_transaction_hash: str | None = None
     latest_block_number: int | None = None
@@ -151,7 +152,6 @@ class EvidenceTransferRequest(BaseModel):
 class EvidenceTransferResponse(EvidenceResponse):
     previous_custodian_id: int | None = None
     previous_custodian_username: str | None = None
-    current_custodian_username: str | None = None
     transferred_at: datetime
 
 
@@ -179,6 +179,7 @@ class EvidenceDashboardResponse(BaseModel):
     pending_blockchain: int
     registered_evidence: int
     tampered_evidence: int
+    deleted_evidence: int = 0
     status_distribution: dict[str, int]
     category_distribution: dict[str, int]
     recent_uploads: list[EvidenceResponse]
@@ -579,6 +580,99 @@ class ReportHistoryItem(BaseModel):
 class ReportHistoryResponse(BaseModel):
     total: int
     items: list[ReportHistoryItem]
+
+
+# ---------------------------------------------------------------------------
+# Admin User Management
+# ---------------------------------------------------------------------------
+
+
+class AdminUserStatsResponse(BaseModel):
+    total_users: int
+    active_users: int
+    inactive_users: int
+    investigators: int
+    administrators: int
+    active_administrators: int = 0
+
+
+class AdminUserItemResponse(BaseModel):
+    id: int
+    username: str
+    email: str
+    full_name: str
+    role: str
+    is_active: bool
+    created_at: datetime
+    evidence_uploaded_count: int = 0
+    evidence_custody_count: int = 0
+    cases_led_count: int = 0
+    cases_member_count: int = 0
+
+
+class AdminUserListResponse(BaseModel):
+    total: int
+    skip: int
+    limit: int
+    items: list[AdminUserItemResponse]
+
+
+class AdminCreateUserRequest(BaseModel):
+    username: str = Field(..., min_length=3, max_length=64, pattern=r"^[a-zA-Z0-9_.-]+$")
+    email: str = Field(..., min_length=5, max_length=255)
+    full_name: str = Field(..., min_length=2, max_length=120)
+    password: str = Field(..., min_length=8, max_length=128)
+    role: Literal["investigator", "administrator"] = "investigator"
+
+    @field_validator("email")
+    @classmethod
+    def validate_admin_create_email(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+            raise ValueError("Please provide a valid email address.")
+        return cleaned
+
+
+class AdminUpdateUserRequest(BaseModel):
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    email: str | None = Field(default=None, min_length=5, max_length=255)
+    role: Literal["investigator", "administrator"] | None = None
+    is_active: bool | None = None
+
+    @field_validator("email")
+    @classmethod
+    def validate_admin_update_email(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip().lower()
+        if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+            raise ValueError("Please provide a valid email address.")
+        return cleaned
+
+
+class AdminResetPasswordRequest(BaseModel):
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
+# ---------------------------------------------------------------------------
+# Admin System Settings
+# ---------------------------------------------------------------------------
+
+
+class AdminSystemSettingsResponse(BaseModel):
+    application: dict[str, Any]
+    upload_policy: dict[str, Any]
+    security: dict[str, Any]
+    database_and_blockchain: dict[str, Any]
+    integrations: dict[str, Any]
+    storage_usage: dict[str, Any]
+    counts: dict[str, int]
+    warnings: list[str] = Field(default_factory=list)
+
+
+class AdminAuditLogResponse(BaseModel):
+    total_returned: int
+    entries: list[dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------

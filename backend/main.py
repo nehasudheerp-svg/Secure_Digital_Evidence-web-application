@@ -14,7 +14,18 @@ from sqlalchemy import text
 from config import get_settings
 from database import SessionLocal, engine, init_db
 from forensic import get_logger, setup_logging
-from routers import auth, blockchain, cases, chatbot, evidence, reports, steganography, verification
+from routers import (
+    admin_settings,
+    admin_users,
+    auth,
+    blockchain,
+    cases,
+    chatbot,
+    evidence,
+    reports,
+    steganography,
+    verification,
+)
 from schemas import HealthResponse
 from services.blockchain_simulator import ensure_genesis_block, get_all_blocks, validate_chain
 
@@ -118,6 +129,8 @@ async def unhandled_exception_handler(_request: Request, exc: Exception):
 
 # Register API routers
 app.include_router(auth.router)
+app.include_router(admin_users.router)
+app.include_router(admin_settings.router)
 app.include_router(cases.router)
 app.include_router(evidence.router)
 app.include_router(verification.router)

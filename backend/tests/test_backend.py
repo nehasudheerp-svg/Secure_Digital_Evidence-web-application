@@ -1193,6 +1193,215 @@ class BackendTestCase(unittest.TestCase):
         self.assertEqual(bob_hist.status_code, 200, bob_hist.text)
         self.assertEqual(bob_hist.json()["total"], 0)
 
+    def test_admin_user_management_rbac_and_safeguards(self) -> None:
+        admin_headers = self._create_and_login_admin()
+        inv_headers = self._register_and_login_user("um_inv", "um_inv@example.com")
+
+        # 1. Investigator forbidden from all admin user endpoints
+        self.assertEqual(self.client.get("/api/admin/users/stats", headers=inv_headers).status_code, 403)
+        self.assertEqual(self.client.get("/api/admin/users", headers=inv_headers).status_code, 403)
+        self.assertEqual(
+            self.client.post(
+                "/api/admin/users",
+                headers=inv_headers,
+                json={
+                    "username": "nope_user",
+                    "email": "nope@example.com",
+                    "full_name": "Nope User",
+                    "password": "Password!123",
+                    "role": "administrator",
+                },
+            ).status_code,
+            403,
+        )
+
+        # 2. Admin can inspect stats and search/filter users
+        stats = self.client.get("/api/admin/users/stats", headers=admin_headers)
+        self.assertEqual(stats.status_code, 200, stats.text)
+        self.assertGreaterEqual(stats.json()["active_administrators"], 1)
+        self.assertGreaterEqual(stats.json()["investigators"], 1)
+
+        lst = self.client.get("/api/admin/users?search=um_inv&role=investigator", headers=admin_headers)
+        self.assertEqual(lst.status_code, 200, lst.text)
+        self.assertEqual(lst.json()["total"], 1)
+        inv_id = lst.json()["items"][0]["id"]
+
+        # 3. Admin can create a new administrator account privately
+        created = self.client.post(
+            "/api/admin/users",
+            headers=admin_headers,
+            json={
+                "username": "second_admin",
+                "email": "second_admin@example.com",
+                "full_name": "Second Admin",
+                "password": "AdminPassword!9",
+                "role": "administrator",
+            },
+        )
+        self.assertEqual(created.status_code, 201, created.text)
+        second_admin_id = created.json()["id"]
+        self.assertEqual(created.json()["role"], "administrator")
+        self.assertNotIn("hashed_password", created.json())
+
+        # Duplicate username rejected with 409
+        dup = self.client.post(
+            "/api/admin/users",
+            headers=admin_headers,
+            json={
+                "username": "second_admin",
+                "email": "other2@example.com",
+                "full_name": "Dup",
+                "password": "AdminPassword!9",
+                "role": "investigator",
+            },
+        )
+        self.assertEqual(dup.status_code, 409)
+
+        # 4. Self-protection: admin cannot deactivate or demote themselves
+        me_id = self.client.get("/api/auth/me", headers=admin_headers).json()["id"]
+        self.assertEqual(
+            self.client.patch(f"/api/admin/users/{me_id}", headers=admin_headers, json={"is_active": False}).status_code,
+            400,
+        )
+        self.assertEqual(
+            self.client.patch(f"/api/admin/users/{me_id}", headers=admin_headers, json={"role": "investigator"}).status_code,
+            400,
+        )
+
+        # 5. Admin can update user profile, deactivate (blocks login), and reactivate
+        upd = self.client.patch(
+            f"/api/admin/users/{inv_id}",
+            headers=admin_headers,
+            json={"full_name": "Updated Investigator", "is_active": False},
+        )
+        self.assertEqual(upd.status_code, 200, upd.text)
+        self.assertFalse(upd.json()["is_active"])
+        self.assertEqual(upd.json()["full_name"], "Updated Investigator")
+
+        blocked_login = self.client.post(
+            "/api/auth/login",
+            json={"username": "um_inv", "password": "StrongPass123!"},
+        )
+        self.assertEqual(blocked_login.status_code, 403)
+
+        react = self.client.patch(
+            f"/api/admin/users/{inv_id}",
+            headers=admin_headers,
+            json={"is_active": True},
+        )
+        self.assertEqual(react.status_code, 200)
+        self.assertTrue(react.json()["is_active"])
+
+        # 6. Admin can reset password and user can log in with the new password
+        rst = self.client.post(
+            f"/api/admin/users/{inv_id}/reset-password",
+            headers=admin_headers,
+            json={"new_password": "BrandNewPassword!42"},
+        )
+        self.assertEqual(rst.status_code, 200, rst.text)
+        new_login = self.client.post(
+            "/api/auth/login",
+            json={"username": "um_inv", "password": "BrandNewPassword!42"},
+        )
+        self.assertEqual(new_login.status_code, 200, new_login.text)
+
+        # 7. Admin can demote the second admin cleanly (since primary admin remains active)
+        dem = self.client.patch(
+            f"/api/admin/users/{second_admin_id}",
+            headers=admin_headers,
+            json={"role": "investigator"},
+        )
+        self.assertEqual(dem.status_code, 200)
+        self.assertEqual(dem.json()["role"], "investigator")
+
+    def test_admin_all_evidence_deleted_only_and_detail_inspection(self) -> None:
+        admin_headers = self._create_and_login_admin("ev_admin", "ev_admin@example.com")
+        alice = self._register_and_login_user("ev_alice", "ev_alice@example.com")
+        bob = self._register_and_login_user("ev_bob", "ev_bob@example.com")
+
+        up_a = self.client.post(
+            "/api/evidence/upload",
+            headers=alice,
+            files={"file": ("alice_note.txt", b"alice evidence", "text/plain")},
+        )
+        up_b = self.client.post(
+            "/api/evidence/upload",
+            headers=bob,
+            files={"file": ("bob_note.txt", b"bob evidence", "text/plain")},
+        )
+        self.assertEqual(up_a.status_code, 201)
+        self.assertEqual(up_b.status_code, 201)
+        id_a = up_a.json()["evidence_id"]
+        id_b = up_b.json()["evidence_id"]
+
+        # Soft-delete Bob's evidence
+        self.assertEqual(self.client.delete(f"/api/evidence/{id_b}", headers=bob).status_code, 200)
+
+        # Admin active list shows Alice's with resolved usernames
+        active = self.client.get("/api/evidence/", headers=admin_headers)
+        self.assertEqual(active.status_code, 200, active.text)
+        active_ids = [r["evidence_id"] for r in active.json()["items"]]
+        self.assertIn(id_a, active_ids)
+        self.assertNotIn(id_b, active_ids)
+        row_a = next(r for r in active.json()["items"] if r["evidence_id"] == id_a)
+        self.assertEqual(row_a["uploader_username"], "ev_alice")
+        self.assertEqual(row_a["current_custodian_username"], "ev_alice")
+
+        # Admin include_deleted & deleted_only
+        both = self.client.get("/api/evidence/?include_deleted=true", headers=admin_headers)
+        both_ids = [r["evidence_id"] for r in both.json()["items"]]
+        self.assertIn(id_a, both_ids)
+        self.assertIn(id_b, both_ids)
+
+        del_only = self.client.get("/api/evidence/?deleted_only=true", headers=admin_headers)
+        self.assertEqual(del_only.status_code, 200)
+        self.assertEqual([r["evidence_id"] for r in del_only.json()["items"]], [id_b])
+        self.assertTrue(del_only.json()["items"][0]["is_deleted"])
+        self.assertIsNotNone(del_only.json()["items"][0]["deleted_at"])
+
+        # Admin dashboard counts deleted_evidence accurately
+        dash = self.client.get("/api/evidence/dashboard", headers=admin_headers)
+        self.assertEqual(dash.status_code, 200)
+        self.assertEqual(dash.json()["deleted_evidence"], 1)
+
+        # Admin can inspect soft-deleted record detail; investigator cannot
+        self.assertEqual(self.client.get(f"/api/evidence/{id_b}", headers=admin_headers).status_code, 200)
+        self.assertEqual(self.client.get(f"/api/evidence/{id_b}", headers=bob).status_code, 404)
+        self.assertEqual(self.client.get("/api/evidence/?deleted_only=true", headers=alice).status_code, 403)
+
+    def test_admin_system_settings_rbac_and_no_secrets(self) -> None:
+        admin_headers = self._create_and_login_admin("set_admin", "set_admin@example.com")
+        inv_headers = self._register_and_login_user("set_inv", "set_inv@example.com")
+
+        # 1. Auth & RBAC enforcement
+        self.assertEqual(self.client.get("/api/admin/settings").status_code, 401)
+        self.assertEqual(self.client.get("/api/admin/settings", headers=inv_headers).status_code, 403)
+        self.assertEqual(self.client.get("/api/admin/settings/audit-logs", headers=inv_headers).status_code, 403)
+
+        # 2. Admin receives complete non-sensitive telemetry
+        res = self.client.get("/api/admin/settings", headers=admin_headers)
+        self.assertEqual(res.status_code, 200, res.text)
+        data = res.json()
+        self.assertEqual(data["upload_policy"]["max_upload_size_mb"], 100)
+        self.assertIn(".mp4", data["upload_policy"]["allowed_extensions"])
+        self.assertEqual(data["security"]["password_hashing"], "Argon2id")
+        self.assertEqual(data["database_and_blockchain"]["database_status"], "connected")
+        self.assertTrue(data["database_and_blockchain"]["blockchain_valid"])
+        self.assertTrue(data["integrations"]["steganography"]["model_trained"])
+        self.assertTrue(data["integrations"]["pdf_reports_available"])
+        self.assertGreaterEqual(data["counts"]["users"], 2)
+
+        # Ensure no secret keys or credentials leak
+        raw_lower = res.text.lower()
+        self.assertNotIn("hashed_password", raw_lower)
+        self.assertNotIn("sk-or-", raw_lower)
+        self.assertNotIn("jwt_secret_key\"", raw_lower)
+
+        # 3. Audit logs endpoint works for admin
+        logs_res = self.client.get("/api/admin/settings/audit-logs?limit=10", headers=admin_headers)
+        self.assertEqual(logs_res.status_code, 200, logs_res.text)
+        self.assertIsInstance(logs_res.json()["entries"], list)
+
 
 if __name__ == "__main__":
     unittest.main()

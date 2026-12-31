@@ -1,10 +1,21 @@
-import { Calendar, CheckCircle2, Mail, Shield, User as UserIcon } from 'lucide-react';
+import {
+  Calendar,
+  CheckCircle2,
+  Mail,
+  Monitor,
+  Moon,
+  Shield,
+  Sun,
+  User as UserIcon,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/useTheme';
 import { formatRoleLabel } from '../utils/authHelpers';
 import { formatDateTime } from '../utils/evidenceHelpers';
 
 export default function ProfileView({ title = 'Account Profile' }) {
   const { user } = useAuth();
+  const { portalScope, themeMode, setThemeMode, resolvedTheme } = useTheme();
 
   if (!user) return null;
 
@@ -57,6 +68,52 @@ export default function ProfileView({ title = 'Account Profile' }) {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Portal-scoped Theme Preference */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-base font-bold text-slate-900">
+              {portalScope === 'admin' ? 'Admin Portal Theme' : 'Appearance & Theme'}
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {portalScope === 'admin'
+                ? 'Applies only to the Admin Console. Investigator/User theme stays independent.'
+                : 'Choose Light, Dark, or System mode for your Investigator workspace.'}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-[11px] font-semibold text-blue-700">
+            {resolvedTheme === 'dark' ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />}
+            Active: {resolvedTheme === 'dark' ? 'Dark' : 'Light'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { id: 'light', label: 'Light Mode', icon: Sun, desc: 'Clean bright workspace' },
+            { id: 'dark', label: 'Dark Mode', icon: Moon, desc: 'Low-glare dark navy' },
+            { id: 'system', label: 'System Default', icon: Monitor, desc: 'Match your device OS' },
+          ].map(({ id, label, icon: Icon, desc }) => {
+            const active = themeMode === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setThemeMode(id)}
+                className={`rounded-xl border p-4 text-left transition cursor-pointer ${
+                  active
+                    ? 'border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-500'
+                    : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
+                }`}
+              >
+                <Icon className={`w-5 h-5 mb-2 ${active ? 'text-blue-600' : 'text-slate-400'}`} />
+                <p className="text-sm font-bold">{label}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

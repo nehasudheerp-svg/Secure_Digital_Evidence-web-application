@@ -147,3 +147,28 @@
 2026-12-30T15:35:22Z | INFO | evidence.auth | User 'admin' logged in successfully.
 2026-12-30T15:35:46Z | INFO | evidence.auth | User 'admin' logged in successfully.
 2026-12-30T15:36:02Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-31T10:37:28Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:37:44Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:37:44Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-31T10:41:41Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:41:47Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:42:16Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:42:33Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:42:40Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:43:39Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:43:47Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:44:17Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:44:17Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-31T10:47:15Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:47:23Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:47:44Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:47:55Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:48:05Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:49:02Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:49:10Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:49:46Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:49:46Z | INFO | evidence.auth | User 'admin' logged in successfully.
+2026-12-31T10:56:16Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.
+2026-12-31T10:56:26Z | INFO | evidence.main | Initialized SQLite database, storage directories, and Python blockchain simulation.
+2026-12-31T10:56:26Z | WARNING | evidence.config | JWT_SECRET_KEY is missing or shorter than 16 characters. Using an ephemeral runtime secret; tokens will reset on restart. Set JWT_SECRET_KEY in backend/.env for persistent sessions.
+2026-12-31T10:56:27Z | INFO | evidence.main | Shutting down Secure Digital Evidence Preservation API.

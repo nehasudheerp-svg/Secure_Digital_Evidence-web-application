@@ -5,10 +5,13 @@ import {
   ChevronRight,
   LogOut,
   Menu,
+  Moon,
   ShieldCheck,
+  Sun,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/useTheme';
 import { formatRoleLabel } from '../utils/authHelpers';
 
 function getInitials(name, username) {
@@ -27,6 +30,7 @@ export default function DashboardShell({
   logoutRedirect = '/login',
 }) {
   const { user, logout } = useAuth();
+  const { resolvedTheme, toggleDarkMode } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
@@ -182,7 +186,7 @@ export default function DashboardShell({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#F1F5F9] text-slate-900 font-sans">
+    <div className="dashboard-root min-h-screen flex bg-[#F1F5F9] text-slate-900 font-sans">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex lg:flex-col lg:shrink-0 transition-[width] duration-200 ${
@@ -230,6 +234,20 @@ export default function DashboardShell({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={toggleDarkMode}
+              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+              title={resolvedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label="Toggle dark mode"
+            >
+              {resolvedTheme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               {formatRoleLabel(user?.role)}

@@ -61,3 +61,155 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------------------------------------------------------------------------
+   Dashboard Dark Mode (scoped to .dashboard-root so Landing Page is untouched)
+--------------------------------------------------------------------------- */
+html.dark .dashboard-root {
+  background-color: #060b14;
+  color: #e2e8f0;
+  color-scheme: dark;
+}
+
+html.dark .dashboard-root header {
+  background-color: rgba(11, 18, 32, 0.94);
+  border-color: #1e293b;
+}
+
+html.dark .dashboard-root .bg-white,
+html.dark .dashboard-root .bg-white\/95 {
+  background-color: #0f172a;
+}
+
+html.dark .dashboard-root .bg-slate-50,
+html.dark .dashboard-root .bg-slate-50\/70,
+html.dark .dashboard-root .bg-slate-50\/80,
+html.dark .dashboard-root .bg-slate-50\/90 {
+  background-color: #131c31;
+}
+
+html.dark .dashboard-root .bg-slate-100,
+html.dark .dashboard-root .bg-slate-100\/80 {
+  background-color: #1e293b;
+}
+
+html.dark .dashboard-root .border-slate-100,
+html.dark .dashboard-root .border-slate-200,
+html.dark .dashboard-root .border-slate-300 {
+  border-color: #243044;
+}
+
+html.dark .dashboard-root .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+html.dark .dashboard-root .text-slate-900 {
+  color: #f8fafc;
+}
+
+html.dark .dashboard-root .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark .dashboard-root .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark .dashboard-root .text-slate-600 {
+  color: #94a3b8;
+}
+
+html.dark .dashboard-root .text-slate-500 {
+  color: #7c8ca3;
+}
+
+html.dark .dashboard-root input,
+html.dark .dashboard-root select,
+html.dark .dashboard-root textarea {
+  background-color: #0b1220;
+  color: #f1f5f9;
+  border-color: #2c3b54;
+}
+
+html.dark .dashboard-root input::placeholder,
+html.dark .dashboard-root textarea::placeholder {
+  color: #64748b;
+}
+
+html.dark .dashboard-root tbody tr:hover {
+  background-color: rgba(30, 41, 59, 0.55);
+}
+
+html.dark .dashboard-root .bg-blue-50,
+html.dark .dashboard-root .bg-blue-50\/50,
+html.dark .dashboard-root .bg-blue-50\/60 {
+  background-color: rgba(37, 99, 235, 0.14);
+}
+html.dark .dashboard-root .border-blue-200,
+html.dark .dashboard-root .border-blue-100 {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+html.dark .dashboard-root .text-blue-700,
+html.dark .dashboard-root .text-blue-800 {
+  color: #93c5fd;
+}
+
+html.dark .dashboard-root .bg-emerald-50,
+html.dark .dashboard-root .bg-emerald-50\/50,
+html.dark .dashboard-root .bg-emerald-50\/60 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark .dashboard-root .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+html.dark .dashboard-root .text-emerald-700,
+html.dark .dashboard-root .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html.dark .dashboard-root .bg-amber-50,
+html.dark .dashboard-root .bg-amber-50\/50,
+html.dark .dashboard-root .bg-amber-50\/60 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+html.dark .dashboard-root .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+html.dark .dashboard-root .text-amber-700,
+html.dark .dashboard-root .text-amber-800,
+html.dark .dashboard-root .text-amber-900 {
+  color: #fcd34d;
+}
+
+html.dark .dashboard-root .bg-red-50,
+html.dark .dashboard-root .bg-red-50\/50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+html.dark .dashboard-root .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+html.dark .dashboard-root .text-red-700 {
+  color: #fca5a5;
+}
+
+html.dark .dashboard-root .bg-indigo-50\/50 {
+  background-color: rgba(99, 102, 241, 0.14);
+}
+html.dark .dashboard-root .border-indigo-200 {
+  border-color: rgba(129, 140, 248, 0.35);
+}
+html.dark .dashboard-root .text-indigo-700 {
+  color: #a5b4fc;
+}
+
+html.dark .dashboard-root .hover\:bg-slate-50:hover,
+html.dark .dashboard-root .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+
+/* Compact Table Density */
+html[data-density='compact'] .dashboard-root table td,
+html[data-density='compact'] .dashboard-root table th {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}

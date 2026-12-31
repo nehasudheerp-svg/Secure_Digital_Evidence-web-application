@@ -7,12 +7,12 @@ import LandingPage from './pages/LandingPage';
 import AdminLoginPage from './pages/auth/AdminLoginPage';
 import UserLoginPage from './pages/auth/UserLoginPage';
 import UserRegisterPage from './pages/auth/UserRegisterPage';
+import AdminAllEvidencePage from './pages/admin/AdminAllEvidencePage';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import SystemSettingsPage from './pages/admin/SystemSettingsPage';
+import UserManagementPage from './pages/admin/UserManagementPage';
 import {
-  AdminEvidencePage,
   AdminProfilePage,
-  AdminSettingsPage,
-  AdminUsersPage,
 } from './pages/admin/AdminPlaceholderPages';
 import BlockchainExplorerPage from './pages/shared/BlockchainExplorerPage';
 import CaseDetailPage from './pages/shared/CaseDetailPage';
@@ -70,8 +70,8 @@ const App = () => {
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="cases" element={<CasesPage />} />
           <Route path="cases/:caseId" element={<CaseDetailPage />} />
-          <Route path="users" element={<AdminUsersPage />} />
-          <Route path="evidence" element={<AdminEvidencePage />} />
+          <Route path="users" element={<UserManagementPage />} />
+          <Route path="evidence" element={<AdminAllEvidencePage />} />
           <Route path="evidence/:evidenceId" element={<EvidenceDetailPage />} />
           <Route path="blockchain" element={<BlockchainExplorerPage />} />
           <Route path="verification" element={<VerificationPage />} />
@@ -79,7 +79,7 @@ const App = () => {
           <Route path="steganography" element={<SteganographyPage />} />
           <Route path="chatbot" element={<ChatbotPage />} />
           <Route path="reports" element={<ReportsPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
+          <Route path="settings" element={<SystemSettingsPage />} />
           <Route path="profile" element={<AdminProfilePage />} />
         </Route>
       </Route>

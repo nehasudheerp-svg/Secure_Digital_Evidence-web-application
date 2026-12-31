@@ -208,12 +208,19 @@ def get_evidence_dashboard(
             .all()
         )
 
+    deleted_count = 0
+    if current_user.role == UserRole.ADMINISTRATOR.value:
+        deleted_count = (
+            db.query(Evidence).filter(Evidence.is_deleted.is_(True)).count()
+        )
+
     return EvidenceDashboardResponse(
         total_evidence=len(items),
         verified_evidence=status_dist[EvidenceStatus.VERIFIED.value],
         pending_blockchain=pending_blockchain,
         registered_evidence=status_dist[EvidenceStatus.REGISTERED.value],
         tampered_evidence=status_dist[EvidenceStatus.TAMPERED.value],
+        deleted_evidence=deleted_count,
         status_distribution=status_dist,
         category_distribution=category_dist,
         recent_uploads=[EvidenceResponse.model_validate(item) for item in items[:5]],
@@ -238,10 +245,20 @@ def list_evidence(
     sort_by: Literal["upload_date", "original_filename"] = Query(default="upload_date"),
     sort_order: Literal["asc", "desc"] = Query(default="desc"),
     include_deleted: bool = Query(default=False),
+    deleted_only: bool = Query(default=False),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> EvidenceListResponse:
-    query = _accessible_evidence_query(db, current_user, include_deleted=include_deleted)
+    effective_include_deleted = include_deleted or deleted_only
+    query = _accessible_evidence_query(db, current_user, include_deleted=effective_include_deleted)
+
+    if deleted_only:
+        if current_user.role != UserRole.ADMINISTRATOR.value:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only administrators can list soft-deleted evidence records.",
+            )
+        query = query.filter(Evidence.is_deleted.is_(True))
 
     if status_filter:
         query = query.filter(Evidence.status == status_filter.strip().upper())
@@ -304,11 +321,34 @@ def list_evidence(
         .limit(limit)
         .all()
     )
+    # Resolve uploader & custodian usernames in one batched query
+    user_ids = {
+        uid
+        for item in items
+        for uid in (item.uploader_id, item.current_custodian_id)
+        if uid is not None
+    }
+    user_map: dict[int, str] = {}
+    if user_ids:
+        for u in db.query(User.id, User.username).filter(User.id.in_(user_ids)).all():
+            user_map[u.id] = u.username
+
+    serialized: list[EvidenceResponse] = []
+    for item in items:
+        row = EvidenceResponse.model_validate(item)
+        row.uploader_username = user_map.get(item.uploader_id)
+        row.current_custodian_username = (
+            user_map.get(item.current_custodian_id)
+            if item.current_custodian_id is not None
+            else None
+        )
+        serialized.append(row)
+
     return EvidenceListResponse(
         total=total,
         skip=skip,
         limit=limit,
-        items=[EvidenceResponse.model_validate(item) for item in items],
+        items=serialized,
     )
 
 
@@ -323,7 +363,8 @@ def get_evidence_detail(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> EvidenceDetailResponse:
-    evidence = get_evidence_or_404(db, evidence_id)
+    is_admin = current_user.role == UserRole.ADMINISTRATOR.value
+    evidence = get_evidence_or_404(db, evidence_id, include_deleted=is_admin)
     ensure_evidence_access(current_user, evidence)
 
     latest_tx = (
@@ -353,12 +394,12 @@ def get_evidence_detail(
     )
 
     base = EvidenceResponse.model_validate(evidence).model_dump()
+    base["uploader_username"] = evidence.uploader.username if evidence.uploader else None
+    base["current_custodian_username"] = (
+        evidence.current_custodian.username if evidence.current_custodian else None
+    )
     return EvidenceDetailResponse(
         **base,
-        uploader_username=evidence.uploader.username if evidence.uploader else None,
-        current_custodian_username=(
-            evidence.current_custodian.username if evidence.current_custodian else None
-        ),
         blockchain_registered=latest_tx is not None,
         latest_transaction_hash=latest_tx.transaction_hash if latest_tx else None,
         latest_block_number=latest_tx.block_number if latest_tx else None,
@@ -511,11 +552,12 @@ def transfer_evidence(
     )
 
     base = EvidenceResponse.model_validate(updated).model_dump()
+    base["uploader_username"] = updated.uploader.username if updated.uploader else None
+    base["current_custodian_username"] = recipient.username
     return EvidenceTransferResponse(
         **base,
         previous_custodian_id=previous_custodian_id,
         previous_custodian_username=previous_custodian_username,
-        current_custodian_username=recipient.username,
         transferred_at=datetime.now(timezone.utc),
     )
 
